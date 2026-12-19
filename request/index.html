@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оставить заявку на расчёт — Путь стали (Тюмень)</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .form-field {
+      margin-bottom: 14px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2c2a27;
+      margin-bottom: 6px;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #d5cec2;
+      background: #faf8f5;
+      font-family: inherit;
+      font-size: 15px;
+      color: #181818;
+      outline: none;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .form-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c2a27;
+      cursor: pointer;
+    }
+    .form-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+    .req-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .copy-toast {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #eaf7ee;
+      border: 1px solid #9fd4b1;
+      color: #1b5e32;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .copy-toast.show { display: block; }
+    .selected-box {
+      background: #272727;
+      border: 1px solid #383838;
+      border-radius: 11px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ff8c4b;
+    }
+    @media (max-width: 860px) {
+      .req-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="page-kicker">Индивидуальный расчёт</div>
+      <div class="section-head">
+        <h2>Оставить заявку на расчёт</h2>
+        <p>Укажите изделие и примерные размеры — заявка сразу откроется в чате MAX или Telegram с мастером, и мы подготовим точный расчёт под вашу задачу.</p>
+      </div>
+
+      <div class="req-grid">
+        <form class="white-card" id="calc-form">
+          <div class="form-field">
+            <label for="cat-select">Что нужно изготовить</label>
+            <select id="cat-select">
+              <option value="Ворота и калитки">Ворота и калитки</option>
+              <option value="Навесы и козырьки">Навесы и козырьки</option>
+              <option value="Входные группы">Входные группы</option>
+              <option value="Заборы и ограждения">Заборы и ограждения</option>
+              <option value="Лестницы и перила">Лестницы и перила</option>
+              <option value="Мангалы и зоны барбекю">Мангалы и зоны барбекю</option>
+              <option value="Террасы">Террасы</option>
+              <option value="Бытовки и хозяйственные блоки">Бытовки и хозяйственные блоки</option>
+              <option value="Мебель лофт">Мебель лофт</option>
+              <option value="Кованые элементы">Кованые элементы</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="size-input">Примерные размеры (если известны)</label>
+            <input type="text" id="size-input" placeholder="Например: ширина 4 м, высота 2 м">
+          </div>
+
+          <label class="form-check">
+            <input type="checkbox" id="delivery-check" checked>
+            <span>Нужны доставка и монтаж в Тюмени / области</span>
+          </label>
+
+          <div class="form-field">
+            <label for="name-input">Ваше имя *</label>
+            <input type="text" id="name-input" placeholder="Как к вам обращаться" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phone-input">Телефон для связи *</label>
+            <input type="tel" id="phone-input" placeholder="+7 (___) ___-__-__" required>
+          </div>
+
+          <div class="form-field">
+            <label for="note-input">Пожелания (цвет, материал, калитка и т.д.)</label>
+            <textarea id="note-input" rows="3" placeholder="Необязательно — можно обсудить при созвоне или в чате"></textarea>
+          </div>
+
+          <div class="req-actions">
+            <button type="submit" class="btn-primary">Отправить заявку в MAX</button>
+            <button type="button" class="btn-outline" id="send-tg">Отправить в Telegram</button>
+            <button type="button" class="btn-outline" id="copy-btn">Скопировать текст</button>
+            <a href="tel:+79923038120" class="btn-outline">Позвонить</a>
+          </div>
+
+          <div class="copy-toast" id="copy-toast">Текст заявки скопирован! Вставьте его в чат MAX или Telegram.</div>
+        </form>
+
+        <div class="dark-card">
+          <div class="cat-tag">Выбранное изделие</div>
+          <div class="selected-box" id="selected-item-box">Индивидуальный расчёт</div>
+          <p style="margin-bottom: 12px;">Работаем в Тюмени и области по договору. Предоплата 50%, фиксируем итоговую стоимость до начала работ.</p>
+          <p style="margin-bottom: 18px;">При нажатии «Отправить заявку в MAX» текст заявки автоматически скопируется и откроется чат с мастером — останется только вставить и отправить сообщение.</p>
+          <a href="/catalog/" class="btn-secondary" style="width: 100%;">Выбрать изделие из каталога</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/assets/site.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const itemParam = params.get("item");
+    const selectedBox = document.getElementById("selected-item-box");
+    if(itemParam){
+      selectedBox.textContent = itemParam;
+    }
+
+    function buildMessage(){
+      const cat = document.getElementById("cat-select").value;
+      const item = itemParam ? itemParam : cat;
+      const size = document.getElementById("size-input").value.trim() || "уточнить при замере";
+      const delivery = document.getElementById("delivery-check").checked ? "Да" : "Нет (самовывоз)";
+      const name = document.getElementById("name-input").value.trim() || "Не указано";
+      const phone = document.getElementById("phone-input").value.trim() || "Не указан";
+      const note = document.getElementById("note-input").value.trim();
+
+      let msg = `Здравствуйте! Хочу рассчитать стоимость (Путь Стали):
+`;
+      msg += `• Изделие: ${item}
+`;
+      msg += `• Размеры: ${size}
+`;
+      msg += `• Доставка и монтаж: ${delivery}
+`;
+      msg += `• Имя: ${name}
+`;
+      msg += `• Телефон: ${phone}`;
+      if(note) msg += `
+• Пожелания: ${note}`;
+      return msg;
+    }
+
+    function copyText(text){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const toast = document.getElementById("copy-toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 4500);
+    }
+
+    document.getElementById("copy-btn").onclick = () => {
+      copyText(buildMessage());
+    };
+
+    document.getElementById("send-tg").onclick = () => {
+      const msg = buildMessage();
+      copyText(msg);
+      window.open("https://t.me/Iwan555321?text=" + encodeURIComponent(msg), "_blank");
+    };
+
+    document.getElementById("calc-form").onsubmit = (e) => {
+      e.preventDefault();
+      const msg = buildMessage();
+      copyText(msg);
+      window.open("https://max.ru/u/f9LHodD0cOKEEqSbof8DGJPSFbBhMcWnH3Wma02VFRquOK1PqrWienpc_iI", "_blank");
+    };
+  </script>
+</body>
+</html>

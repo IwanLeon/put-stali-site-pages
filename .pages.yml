@@ -1,0 +1,49 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  categories: [image]
+content:
+  - name: site_settings
+    label: Настройки сайта и контакты
+    type: file
+    path: data/settings.json
+    fields:
+      - { name: siteName, label: Название, type: string, required: true }
+      - { name: subtitle, label: Подзаголовок, type: string }
+      - { name: phone, label: Телефон для показа, type: string }
+      - { name: phoneLink, label: Телефон для звонка без пробелов, type: string }
+      - { name: address, label: Адрес, type: string }
+      - { name: hours, label: Часы работы, type: string }
+      - { name: visitNote, label: Примечание о посещении, type: text }
+      - { name: telegram, label: Ссылка Telegram, type: string }
+      - { name: vk, label: Ссылка ВКонтакте, type: string }
+      - { name: max, label: Ссылка MAX, type: string }
+      - { name: avito, label: Ссылка Авито, type: string }
+      - { name: experience, label: Опыт работы, type: string }
+      - { name: production, label: Срок изготовления, type: string }
+      - { name: warranty, label: Гарантия, type: string }
+      - { name: prepayment, label: Предоплата, type: string }
+      - { name: installment, label: Рассрочка, type: string }
+  - name: categories
+    label: Каталог изделий
+    type: file
+    path: data/categories.json
+    list: true
+    fields:
+      - { name: slug, label: Адрес страницы (не менять), type: string, required: true }
+      - { name: title, label: Название категории, type: string, required: true }
+      - { name: description, label: Описание, type: text }
+      - { name: image, label: Фотография, type: image }
+      - { name: photo, label: Показывать фотографию, type: boolean }
+      - { name: details, label: Дополнительные особенности, type: text }
+  - name: reviews
+    label: Отзывы клиентов
+    type: file
+    path: data/reviews.json
+    list: true
+    fields:
+      - { name: name, label: Имя автора, type: string, required: true }
+      - { name: date, label: Дата отзыва, type: string }
+      - { name: product, label: Что заказывали, type: string }
+      - { name: rating, label: Оценка от 1 до 5, type: number }
+      - { name: text, label: Текст отзыва, type: text, required: true }

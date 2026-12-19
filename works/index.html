@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Примеры наших работ — Путь стали | Тюмень</title>
+  <meta name="description" content="Фотографии готовых ворот, навесов, лестниц, мангальных зон, заборов и мебели лофт, изготовленных в Тюмени." />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+    .filter-btn{padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .work-cat{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="eyebrow">Портфолио</div>
+      <h1 style="font-size:clamp(28px,4vw,44px);margin:8px 0 10px">Примеры наших работ</h1>
+      <p class="lead">Реальные объекты, изготовленные и смонтированные нашей мастерской в Тюмени и области.</p>
+
+      <div class="filter-bar" id="works-filters">
+        <button type="button" class="filter-btn active" data-filter="all">Все работы</button>
+        <button type="button" class="filter-btn" data-filter="gates">Ворота и калитки</button>
+        <button type="button" class="filter-btn" data-filter="canopies">Навесы и входные группы</button>
+        <button type="button" class="filter-btn" data-filter="stairs">Лестницы и перила</button>
+        <button type="button" class="filter-btn" data-filter="bbq">Мангальные зоны</button>
+        <button type="button" class="filter-btn" data-filter="other">Заборы и мебель лофт</button>
+      </div>
+
+      <div class="grid" id="works-grid">
+        <article class="card" data-cat="gates"><img src="/assets/gates/gates-01.jpg" alt="Ворота и калитки" loading="lazy" /><div class="card-body"><div class="work-cat">Ворота и калитки</div><button type="button" class="btn primary small" data-add-item="Ворота и калитки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="gates"><img src="/assets/gates/gates-02.jpg" alt="Ворота и калитки" loading="lazy" /><div class="card-body"><div class="work-cat">Ворота и калитки</div><button type="button" class="btn primary small" data-add-item="Ворота и калитки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="gates"><img src="/assets/gates/gates-03.jpg" alt="Ворота и калитки" loading="lazy" /><div class="card-body"><div class="work-cat">Ворота и калитки</div><button type="button" class="btn primary small" data-add-item="Ворота и калитки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="gates"><img src="/assets/gates/gates-04.jpg" alt="Ворота и калитки" loading="lazy" /><div class="card-body"><div class="work-cat">Ворота и калитки</div><button type="button" class="btn primary small" data-add-item="Ворота и калитки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="gates"><img src="/assets/gates/gates-05.jpg" alt="Ворота и калитки" loading="lazy" /><div class="card-body"><div class="work-cat">Ворота и калитки</div><button type="button" class="btn primary small" data-add-item="Ворота и калитки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="gates"><img src="/assets/gates/gates-06.jpg" alt="Ворота и калитки" loading="lazy" /><div class="card-body"><div class="work-cat">Ворота и калитки</div><button type="button" class="btn primary small" data-add-item="Ворота и калитки">Хочу такое изделие</button></div></article>
+
+        <article class="card" data-cat="canopies"><img src="/assets/canopies/canopies-01.jpg" alt="Навесы и козырьки" loading="lazy" /><div class="card-body"><div class="work-cat">Навесы и козырьки</div><button type="button" class="btn primary small" data-add-item="Навесы и козырьки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="canopies"><img src="/assets/canopies/canopies-02.jpg" alt="Навесы и козырьки" loading="lazy" /><div class="card-body"><div class="work-cat">Навесы и козырьки</div><button type="button" class="btn primary small" data-add-item="Навесы и козырьки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="canopies"><img src="/assets/canopies/canopies-03.jpg" alt="Навесы и козырьки" loading="lazy" /><div class="card-body"><div class="work-cat">Навесы и козырьки</div><button type="button" class="btn primary small" data-add-item="Навесы и козырьки">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="canopies"><img src="/assets/canopies/canopies-04.jpg" alt="Террасы" loading="lazy" /><div class="card-body"><div class="work-cat">Террасы</div><button type="button" class="btn primary small" data-add-item="Террасы">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="canopies"><img src="/assets/canopies/canopies-05.jpg" alt="Входные группы" loading="lazy" /><div class="card-body"><div class="work-cat">Входные группы</div><button type="button" class="btn primary small" data-add-item="Входные группы">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="canopies"><img src="/assets/canopies/canopies-06.jpg" alt="Навесы и козырьки" loading="lazy" /><div class="card-body"><div class="work-cat">Навесы и козырьки</div><button type="button" class="btn primary small" data-add-item="Навесы и козырьки">Хочу такое изделие</button></div></article>
+
+        <article class="card" data-cat="stairs"><img src="/assets/stairs/stairs-01.jpg" alt="Лестницы и перила" loading="lazy" /><div class="card-body"><div class="work-cat">Лестницы и перила</div><button type="button" class="btn primary small" data-add-item="Лестницы и перила">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="stairs"><img src="/assets/stairs/stairs-02.jpg" alt="Лестницы и перила" loading="lazy" /><div class="card-body"><div class="work-cat">Лестницы и перила</div><button type="button" class="btn primary small" data-add-item="Лестницы и перила">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="stairs"><img src="/assets/stairs/stairs-03.jpg" alt="Лестницы и перила" loading="lazy" /><div class="card-body"><div class="work-cat">Лестницы и перила</div><button type="button" class="btn primary small" data-add-item="Лестницы и перила">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="stairs"><img src="/assets/stairs/stairs-04.jpg" alt="Лестницы и перила" loading="lazy" /><div class="card-body"><div class="work-cat">Лестницы и перила</div><button type="button" class="btn primary small" data-add-item="Лестницы и перила">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="stairs"><img src="/assets/stairs/stairs-05.jpg" alt="Лестницы и перила" loading="lazy" /><div class="card-body"><div class="work-cat">Лестницы и перила</div><button type="button" class="btn primary small" data-add-item="Лестницы и перила">Хочу такое изделие</button></div></article>
+
+        <article class="card" data-cat="bbq"><img src="/assets/bbq/bbq-01.jpg" alt="Мангальные зоны" loading="lazy" /><div class="card-body"><div class="work-cat">Мангальные зоны</div><button type="button" class="btn primary small" data-add-item="Мангальные зоны">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="bbq"><img src="/assets/bbq/bbq-02.jpg" alt="Мангальные зоны" loading="lazy" /><div class="card-body"><div class="work-cat">Мангальные зоны</div><button type="button" class="btn primary small" data-add-item="Мангальные зоны">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="bbq"><img src="/assets/bbq/bbq-03.jpg" alt="Мангальные зоны" loading="lazy" /><div class="card-body"><div class="work-cat">Мангальные зоны</div><button type="button" class="btn primary small" data-add-item="Мангальные зоны">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="bbq"><img src="/assets/bbq/bbq-04.jpg" alt="Мангальные зоны" loading="lazy" /><div class="card-body"><div class="work-cat">Мангальные зоны</div><button type="button" class="btn primary small" data-add-item="Мангальные зоны">Хочу такое изделие</button></div></article>
+
+        <article class="card" data-cat="other"><img src="/assets/fences/fences-01.jpg" alt="Заборы и ограждения" loading="lazy" /><div class="card-body"><div class="work-cat">Заборы и ограждения</div><button type="button" class="btn primary small" data-add-item="Заборы и ограждения">Хочу такое изделие</button></div></article>
+        <article class="card" data-cat="other"><img src="/assets/furniture/furniture-01.jpg" alt="Мебель в стиле лофт" loading="lazy" /><div class="card-body"><div class="work-cat">Мебель в стиле лофт</div><button type="button" class="btn primary small" data-add-item="Мебель в стиле лофт">Хочу такое изделие</button></div></article>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/assets/site.js"></script>
+  <script>
+    document.getElementById("works-filters").addEventListener("click", function(e){
+      var btn = e.target.closest(".filter-btn");
+      if(!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      document.querySelectorAll("#works-grid .card").forEach(function(card){
+        card.style.display = (f === "all" || card.getAttribute("data-cat") === f) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог и примеры работ — Путь Стали (Тюмень)</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="page-kicker">Каталог и примеры работ</div>
+      <div class="section-head">
+        <h2>Металлоконструкции на заказ</h2>
+        <p>Выберите раздел, чтобы посмотреть выполненные работы, или отправьте размеры на расчёт</p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-filter="all">Все изделия</button>
+        <button class="filter-btn" data-filter="gates">Ворота и калитки</button>
+        <button class="filter-btn" data-filter="canopies">Навесы и козырьки</button>
+        <button class="filter-btn" data-filter="entrance">Входные группы</button>
+        <button class="filter-btn" data-filter="fences">Заборы и ограждения</button>
+        <button class="filter-btn" data-filter="stairs">Лестницы и перила</button>
+        <button class="filter-btn" data-filter="bbq">Мангалы и барбекю</button>
+        <button class="filter-btn" data-filter="terraces">Террасы</button>
+        <button class="filter-btn" data-filter="cabins">Бытовки и хозблоки</button>
+        <button class="filter-btn" data-filter="furniture">Мебель лофт</button>
+        <button class="filter-btn" data-filter="forging">Кованые элементы</button>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="item-modal">
+    <div class="modal-box">
+      <img id="modal-img" src="" alt="">
+      <div class="modal-content">
+        <div class="cat-tag" id="modal-tag"></div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc">Изготавливаем по индивидуальным размерам на собственном производстве в Тюмени. Подберём толщину металла, покраску и комплектацию под ваш участок.</p>
+        <div class="modal-btns">
+          <a id="modal-calc" href="/request/" class="btn-primary">Рассчитать под мои размеры</a>
+          <button type="button" class="btn-outline" id="modal-close">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="/assets/site.js"></script>
+  <script>
+    const ITEMS = [
+      { cat: "gates", tag: "Ворота и калитки", title: "Ворота с декоративными элементами", img: "/assets/gates/gates-01.jpg", desc: "Распашные ворота с калиткой и коваными вставками. Порошковая или антикоррозийная покраска в камере." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Ворота для частного дома", img: "/assets/gates/gates-02.jpg", desc: "Надёжные распашные ворота из профильной трубы с зашивкой профлистом и декоративным верхом." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Ворота с автоматикой на заказ", img: "/assets/gates/gates-03.jpg", desc: "Откатные или распашные ворота с подготовкой под электропривод, усиленными петлями и фурнитурой." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Ворота с лазерной резкой", img: "/assets/gates/gates-04.jpg", desc: "Современные распашные ворота с фигурным верхним краем и вставками лазерной резки." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Ворота для участка на заказ", img: "/assets/gates/gates-05.jpg", desc: "Прочный металлический каркас ворот с заполнением из профнастила или евроштакетника под размеры проёма." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Ворота с калиткой и кованым узором", img: "/assets/gates/gates-06.jpg", desc: "Комплект ворот и калитки в едином стиле с декоративными коваными элементами." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Откатные ворота на металлокаркасе", img: "/assets/gates/gates-07.jpg", desc: "Откатные ворота с консольной системой и антикоррозийной обработкой для круглогодичной эксплуатации в Тюмени." },
+      { cat: "gates", tag: "Ворота и калитки", title: "Калитка с лазерной резкой", img: "/assets/gates/gates-08.jpg", desc: "Отдельная калитка с врезным замком и декоративной панелью лазерной резки." },
+
+      { cat: "canopies", tag: "Навесы и козырьки", title: "Арочный навес на заказ", img: "/assets/canopies/canopies-05.jpg", desc: "Арочный навес из профильной трубы с усиленными фермами под снеговую нагрузку Тюменской области." },
+      { cat: "canopies", tag: "Навесы и козырьки", title: "Навес для двора и автомобиля", img: "/assets/canopies/canopies-06.jpg", desc: "Просторный металлический навес для парковки автомобиля или зоны отдыха во дворе." },
+
+      { cat: "entrance", tag: "Входные группы", title: "Входная группа с козырьком на заказ", img: "/assets/canopies/canopies-01.jpg", desc: "Оформление входа в дом с металлическим козырьком, стойками и ограждением." },
+      { cat: "entrance", tag: "Входные группы", title: "Крыльцо с козырьком и перилами", img: "/assets/canopies/canopies-03.jpg", desc: "Комплексная входная группа: ступени, перила и защитный козырёк над крыльцом." },
+      { cat: "entrance", tag: "Входные группы", title: "Входная группа для кирпичного дома", img: "/assets/canopies/canopies-07.jpg", desc: "Металлическое крыльцо с козырьком и перилами, изготовленное точно под фасад дома." },
+      { cat: "entrance", tag: "Входные группы", title: "Входная группа с кованым козырьком и перилами", img: "/assets/work-new-04.jpg", desc: "Крыльцо с коваными перилами и козырьком с защитой от осадков и наледи." },
+
+      { cat: "fences", tag: "Заборы и ограждения", title: "Забор с коваными секциями на заказ", img: "/assets/fences/fences-01.jpg", desc: "Секционный металлический забор с коваными пиками и узорами, установка под ключ." },
+
+      { cat: "stairs", tag: "Лестницы и перила", title: "Лестница и перила на заказ", img: "/assets/stairs/stairs-01.jpg", desc: "Металлическая лестница с декоративными перилами для дома или крыльца." },
+      { cat: "stairs", tag: "Лестницы и перила", title: "Перила на металлокаркасе", img: "/assets/stairs/stairs-02.jpg", desc: "Надёжные лестничные ограждения с геометрическим рисунком и порошковой покраской." },
+      { cat: "stairs", tag: "Лестницы и перила", title: "Лестница по индивидуальным размерам", img: "/assets/stairs/stairs-03.jpg", desc: "Проектирование и сварка лестничных маршей и площадок с точной подгонкой геометрии." },
+      { cat: "stairs", tag: "Лестницы и перила", title: "Ограждение лестницы на заказ", img: "/assets/stairs/stairs-04.jpg", desc: "Сварные перила для внутренних и уличных лестниц с удобным поручнем." },
+      { cat: "stairs", tag: "Лестницы и перила", title: "Кованые перила на заказ", img: "/assets/stairs/stairs-05.jpg", desc: "Перила с элементами художественной ковки для дома, террасы или балкона." },
+      { cat: "stairs", tag: "Лестницы и перила", title: "Ограждение второго этажа и марша", img: "/assets/stairs/stairs-06.jpg", desc: "Безопасное металлическое ограждение лестничного проёма и балюстрады." },
+      { cat: "stairs", tag: "Лестницы и перила", title: "Интерьерные перила с ковкой", img: "/assets/stairs/stairs-07.jpg", desc: "Аккуратные металлические перила с плавным переходом и декоративными стойками." },
+
+      { cat: "bbq", tag: "Мангалы и зоны барбекю", title: "Мангальный комплекс с крышей", img: "/assets/bbq/bbq-02.jpg", desc: "Стационарная зона барбекю под навесом со столешницей и местом для хранения дров." },
+      { cat: "bbq", tag: "Мангалы и зоны барбекю", title: "Зона барбекю на заказ", img: "/assets/bbq/bbq-03.jpg", desc: "Мангальная зона с вытяжным куполом, разделочным столом и жаровней из толстого металла." },
+      { cat: "bbq", tag: "Мангалы и зоны барбекю", title: "Мангал на металлокаркасе", img: "/assets/bbq/bbq-04.jpg", desc: "Удобный садовый мангал с крышей, полками и жаростойким покрытием." },
+      { cat: "bbq", tag: "Мангалы и зоны барбекю", title: "Мангальная зона для участка", img: "/assets/bbq/bbq-05.jpg", desc: "Комплекс для приготовления на углях и казане под единым металлическим навесом." },
+      { cat: "bbq", tag: "Мангалы и зоны барбекю", title: "Мангальный комплекс с печью под казан", img: "/assets/bbq/bbq-06.jpg", desc: "Функциональный комплекс с жаровней, печью, дымоходом и закрытой крышей." },
+
+      { cat: "terraces", tag: "Террасы", title: "Терраса на металлокаркасе", img: "/assets/canopies/canopies-04.jpg", desc: "Пристроенная к дому терраса на прочном стальном каркасе с навесом и ограждением." },
+
+      { cat: "cabins", tag: "Бытовки и хозяйственные блоки", title: "Металлический хозяйственный блок", img: "/assets/bytovka.jpg", desc: "Утеплённая или холодная бытовка / хозблок на сварном каркасе с доставкой на участок." },
+
+      { cat: "furniture", tag: "Мебель лофт", title: "Металлическая кровать в стиле лофт", img: "/assets/furniture/furniture-01.jpg", desc: "Прочная двуспальная кровать на сварном металлическом каркасе с коваными элементами изголовья." },
+
+      { cat: "forging", tag: "Кованые элементы", title: "Калитка с кованым вензелем и пиками", img: "/assets/work-new-08.jpg", desc: "Изготовление кованых створок, вензелей и декоративных вставок по эскизу или фото." },
+      { cat: "forging", tag: "Кованые элементы", title: "Кованые ворота на заказ", img: "/assets/work-new-01.jpg", desc: "Ворота с художественной ковкой и прочным каркасом под размеры вашего проёма." }
+    ];
+
+    const grid = document.getElementById("catalog-grid");
+    const filterBar = document.getElementById("filter-bar");
+    const modal = document.getElementById("item-modal");
+
+    function render(filter){
+      const list = filter === "all" ? ITEMS : ITEMS.filter(i => i.cat === filter);
+      grid.innerHTML = list.map((item) => `
+        <article class="cat-card">
+          <img src="${item.img}" alt="${item.title}" loading="lazy" onclick="openModal(${ITEMS.indexOf(item)})">
+          <div class="cat-body">
+            <div class="cat-tag">${item.tag}</div>
+            <div class="cat-title">${item.title}</div>
+            <div class="cat-actions">
+              <button type="button" class="btn-outline" onclick="openModal(${ITEMS.indexOf(item)})">Подробнее</button>
+              <a href="/request/?item=${encodeURIComponent(item.title)}" class="btn-calc">Рассчитать</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(index){
+      const item = ITEMS[index];
+      if(!item) return;
+      document.getElementById("modal-img").src = item.img;
+      document.getElementById("modal-img").alt = item.title;
+      document.getElementById("modal-tag").textContent = item.tag;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.desc;
+      document.getElementById("modal-calc").href = "/request/?item=" + encodeURIComponent(item.title);
+      modal.classList.add("open");
+    }
+
+    document.getElementById("modal-close").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if(e.target === modal) modal.classList.remove("open"); };
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if(!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.filter);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get("cat") || "all";
+    const activeBtn = filterBar.querySelector(`[data-filter="${initialCat}"]`);
+    if(activeBtn){
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      activeBtn.classList.add("active");
+      render(initialCat);
+    } else {
+      render("all");
+    }
+  </script>
+</body>
+</html>
